@@ -2,10 +2,6 @@
 
 This is a minimal implementation of the RAG (Retrieval-Augmented Generation) model for question answering.
 
-## The Course
-
-This is an educational project where all of the code was explained (step by step) via a set of Arabic YouTube videos by Abu Bakr (bakrianoo). This repository documents my own implementation while following along with the course.
- 
 
 ## Requirements
 
