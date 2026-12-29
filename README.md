@@ -1,28 +1,23 @@
-# mini-rag
+# Mini-RAG
 
-## Installation
+RAG application (FastAPI + PostgreSQL/pgvector) deployed with Docker Compose behind Nginx, with Prometheus and Grafana monitoring.
 
-### Install the required packages
+## Stack
+FastAPI · PostgreSQL + pgvector · Qdrant · SQLAlchemy (async) + Alembic · Groq (LLM) · Cohere (embeddings) · Docker Compose · Nginx · Prometheus · Grafana
 
+## Architecture
+Client → Nginx → FastAPI → PostgreSQL (pgvector) / Qdrant
+Monitoring: Prometheus + node-exporter + postgres-exporter → Grafana
+
+## Run with Docker
 ```bash
-pip install -r requirements.txt
+cd docker
+# copy the example env files and fill in your own values
+cp minirag/alembic.example.ini minirag/alembic.ini
+docker compose up -d --build
 ```
+API docs: `http://localhost/docs` (through Nginx).
 
-### Setup the environment variables
-
-```bash
-cp .env.example .env
-```
-
-Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
-
-## Run the FastAPI server
-
-```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 5000
-```
-
-## POSTMAN Collection
-
-Download the POSTMAN collection from [assets/mini-rag-app.postman_collection.json](assets/mini-rag-app.postman_collection.json)
- 
+## Roadmap
+- Celery + RabbitMQ/Redis for background processing (in progress)
+- CI/CD with GitHub Actions, domain and HTTPS
